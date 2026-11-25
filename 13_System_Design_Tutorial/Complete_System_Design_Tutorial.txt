@@ -1,6 +1,203 @@
-https://www.geeksforgeeks.org/software-engineering/software-engineering/
-https://www.geeksforgeeks.org/system-design/system-design-tutorial/
+================================================================================================
+System Design Tutorial:
+	=> https://www.geeksforgeeks.org/software-engineering/software-engineering/
+	=> https://www.geeksforgeeks.org/system-design/system-design-tutorial/
+================================================================================================
+
+    
+Basics:
+Core concepts to get started with system design:
+===========================================================
+
+System Design Introduction - LLD & HLD ( https://www.geeksforgeeks.org/system-design/getting-started-with-system-design/ )
+---------------------------------------------------------------------------------------------------------------------------
+
+1. High-Level Design (HLD) ( https://www.geeksforgeeks.org/system-design/what-is-high-level-design-learn-system-design/ )
+
+	Introduction to High level Design:
+		- High-Level Design (HLD) defines the overall architecture of a software system by identifying its major components, responsibilities, communication patterns, and data flow without focusing on implementation details.
+
+			Database
+				- Types of Databases:	
+					1. Relational Databases (RDBMS)	:	MySQL, PostgreSQL, Oracle, Microsoft SQL Server.
+					2. NoSQL Databases	:		Document Databases, Graph, Key-Value, Columnar Database
+					
+			APIs:
+				- Types of API Architectures:
+					1. REST (Representational State Transfer)
+					2. SOAP (Simple Object Access Protocol)	
+					3. GraphQL
+					4. gRPC (Google Remote Procedure Call)
+					
+				- Popular API Testing Tools:
+					1. Postman
+					2. Swagger / OpenAPI
+					3. REST Assured
+					4. SoapUI
+					5. Apache JMeter
+					6. Insomnia
+
+			Caching - System Design Concept:
+				- Types of Cache
+					1. Application Server Cache
+					2. Distributed Cache
+					3. Global or Shared Cache
+					4. CDN (Content Delivery Network)/ Edge Cache
+
+			Message Queues - System Design:
+				- Types of message Queues
+					1. By Communication / Delivery Model
+					2. By Routing & Architecture Strategy
+					3. By Special-Purpose Queue Types
+
+
+	High-Level Design Architecture:
+			Components
+				- Users
+				- CDN / Edge
+				- Load Balancer / API Gateway
+						Types of Load Balancers:	
+							1. Based on Deployment
+							2. Based on OSI Layer
+				- Application Services
+				- DataStore
+				- Message Queue
+				- Background Workers
+				- Identity / Access Service
+				- Logs & Metrics
+
+	Steps to Create a High-Level Design:
+			- Identify Requirements		:	Define functional and non-functional requirements, including scalability, security, and availability.
+			- Estimate Scale			:	Calculate expected users, traffic, storage, and bandwidth needs.
+			- Identify Major Components	:	Divide the system into major services based on business requirements.
+			- Design Communication		:	Choose APIs, messaging, or events for component interactions.
+			- Plan Data Storage			:	Select databases and define caching, replication, and data ownership.
+			- Plan Scalability			:	Use load balancing, caching, partitioning, and horizontal scaling.
+			- Plan Relaibility			:	Plan redundancy, failover, retries, timeouts, and circuit breakers.
+			- Add security control		:	Define authentication, authorization, encryption, and rate limiting.
+			- Plan Deployment			:	Decide how services will run on servers, containers, or cloud infrastructure.
+			- Add observability/Monitoring		:	Include logging, metrics, tracing, and alerts.
+			- Analyze Trade-Offs		:	Balance performance, consistency, availability, cost, and complexity.
+			- Review Architecture		:	Validate the design against requirements, workloads, and failure scenarios.
+
+	HLD Deliverables:
+			- Architecture Diagram
+			- Component Description
+			- Data Flow
+			- Communication Design
+			- Data Storage Design
+			- Deployment Overview
+			- Key Decisions and Trade-Offs
+
+	HLD Commonly Covers:
+			- System Architecture	:	Identifies major system components, services, their responsibilities, and how they work together.
+			- Communication			:	Defines how components exchange data through APIs, messaging systems, and protocols.
+			- Data Storage			:	Selects suitable databases, caching mechanisms, and storage solutions based on system needs.
+			- Scalability			:	Plans load balancing, scaling, and availability strategies to handle growing workloads.
+			- Security				:	Defines authentication, authorization, data protection, and security measures across system components.
+			- Deployment			:	Defines infrastructure, cloud services, environments, and technologies required to run the system.
 
 
 
+2. Low-Level Design (LLD) ( https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/ )
 
+	Introduction to Low Level Design (LLD):
+		- Low-Level Design (LLD) is the process of defining the internal structure and implementation details of individual components in a software system. It focuses on designing classes, interfaces, methods, data structures, and their interactions based on the overall system architecture defined during High-Level Design (HLD).
+
+	Key Components of Low-Level Design:
+			- classes and Objects	:	represent application entities, their state, and behavior.
+			- interfaces			:	define contracts between components without exposing implementation details.
+			- Attributes and Methods:	specify the data and operations associated with individual classes.
+			- Class Relationships 	:	define association, aggregation, composition, and inheritance between classes.
+			- Data Structures 		:	determine how application data is organized and manipulated.
+			- Design Patterns 		:	provide reusable approaches to recurring design problems.
+			- Error Handling 		:	defines how components validate inputs, report errors, and recover where appropriate.
+
+	How Low-Level Design Works:
+			- Analyze requirements
+			- Identify classes and interfaces
+			- Define Attributes and methods
+			- Design Relationships
+			- Select Data structure
+			- Review and refine design 
+
+	Important OOP Concepts Used in LLD:
+			- Encapsulation
+			- Abstraction
+			- Inheritance
+			- Polymorphism
+
+	SOLID Principles in Low-Level Design
+		- SOLID principles help create classes and interfaces that are easier to maintain, test, and extend.
+			- Single Responsibility Principle (SRP)	:	A class should have one primary responsibility or reason to change.
+			- Open/Closed Principle (OCP)			: 	Components should support extension without requiring unnecessary modifications.
+			- Liskov Substitution Principle (LSP)	: 	Subtypes should preserve the expected behavior of their base types.
+			- Interface Segregation Principle (ISP)	: 	Prefer focused interfaces instead of large interfaces with unrelated operations.
+			- Dependency Inversion Principle (DIP)	: 	High-level components should depend on abstractions rather than concrete implementations.
+
+	UML Diagrams Used in Low-Level Design:
+		- Unified Modeling Language (UML) provides visual representations of software structure and behavior.
+			- 1. Structural UML Diagrams 
+					- 1. Class Diagram 
+					- 2. Composite Structure Diagram 
+					- 3. Object Diagram 
+					- 4. Component Diagram 
+					- 5. Deployment Diagram 
+					- 6. Package Diagram 
+			- 2. Behavioral UML Diagrams 
+					- 1. State Machine Diagrams 
+					- 2. Activity Diagrams 
+					- 3. Use Case Diagrams 
+					- 4. Sequence Diagram 
+					- 5. Communication Diagram 
+					- 6. Interaction Overview Diagram 
+
+	Tools for creating UML Diagrams 
+			- Lucidchart
+			- Draw.io
+			- Visual Paradigm
+			- StarUML
+
+	Design Patterns Used in Low-Level Design:
+			- Characteristics
+					- Reusability, Standardization, Efficiency, Flexibility
+			- Design Pattern Basics
+					- Introduction to Design Patterns
+					- Types of Software Design Patterns
+							1. Creational Design Pattern
+									Singleton Pattern
+									Factory Method Pattern
+									Abstract Factory Pattern
+									Builder Pattern
+									Prototype Pattern
+									Object Pool Pattern
+									Lazy Initialization
+							2. Structural Design Patterns
+									Adapter Pattern
+									Decorator Pattern
+									Facade Pattern
+									Composite Pattern
+									Proxy Pattern
+									Bridge Pattern
+									Flyweight Pattern
+							3. Behavioral Design Pattern
+									Observer Pattern
+									Strategy Pattern
+									Command Pattern
+									Chain of Responsibility Pattern
+									Template Method Pattern
+									Iterator Pattern
+									State Pattern
+									Mediator Pattern
+									Memento Pattern
+									Visitor Pattern
+					- Gang of Four (GOF) Design Patterns
+			- Advanced Design Pattern
+					1. SOLID Principles
+					2. DRY Principle
+					3. KISS Principle
+					4. YAGNI Principle
+					5. Dependency Injection Pattern
+					6. Composition Vs Inheritance
+					7. 
+				
