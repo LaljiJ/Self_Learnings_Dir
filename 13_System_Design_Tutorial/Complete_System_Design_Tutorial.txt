@@ -199,5 +199,280 @@ System Design Introduction - LLD & HLD ( https://www.geeksforgeeks.org/system-de
 					4. YAGNI Principle
 					5. Dependency Injection Pattern
 					6. Composition Vs Inheritance
-					7. 
+					7. Event-Driven Architecture 
+					8. CQRS Design Pattern
+					9. Event Sourcing Patterns
+					10. CQRS Vs Event Sourcing Patterns
+					11. Repository Pattern
+					12. MVC Design Pattern
 				
+
+
+Functional and Non Functional Requirements ( https://www.geeksforgeeks.org/software-engineering/functional-vs-non-functional-requirements/ )
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+1. Functional Requirements:
+	- Define what the system should perform.
+	- Common Functional Requirements:
+			- User Authentication:	Allows users to register, log in, and access their accounts.
+			- Data Processing:	Specifies operations such as saving user details, updating records, and retrieving information.
+			- Business Operations:	Specifies actions such as placing orders, transferring money, or generating reports.
+			- Search and Filtering:	Allows users to search for information and filter results.
+
+
+2. Non-Functional Requirements
+	- Define how the system should perform.
+	- Common Non-Functional Requirements:
+			- Performance: Measures response time, latency, and throughput.
+			- Scalability: Ability to handle growing users, requests, and data by increasing system capacity.
+			- Availability: Measures how consistently the system remains operational.
+			- Reliability: Ability to operate correctly and recover from failures.
+			- Security: Protects data and prevents unauthorized access.
+			- Maintainability: Ease of updating, testing, and modifying the system.
+
+
+
+
+High Level Design:
+High Level Design (HLD) focuses on the overall architecture, major components, and communication between them.
+==============================================================================================================
+
+1. Introduction to High Level Design 
+-------------------------------------
+		- High-Level Design (HLD) defines the overall architecture of a software system by identifying its major components, responsibilities, communication patterns, and data flow without focusing on implementation details.
+
+			Database
+				- Types of Databases:	
+					1. Relational Databases (RDBMS)	:	MySQL, PostgreSQL, Oracle, Microsoft SQL Server.
+					2. NoSQL Databases	:		Document Databases, Graph, Key-Value, Columnar Database
+					
+			APIs:
+				- Types of API Architectures:
+					1. REST (Representational State Transfer)
+					2. SOAP (Simple Object Access Protocol)	
+					3. GraphQL
+					4. gRPC (Google Remote Procedure Call)
+					
+				- Popular API Testing Tools:
+					1. Postman
+					2. Swagger / OpenAPI
+					3. REST Assured
+					4. SoapUI
+					5. Apache JMeter
+					6. Insomnia
+
+			Caching - System Design Concept:
+				- Types of Cache
+					1. Application Server Cache
+					2. Distributed Cache
+					3. Global or Shared Cache
+					4. CDN (Content Delivery Network)/ Edge Cache
+
+			Message Queues - System Design:
+				- Types of message Queues
+					1. By Communication / Delivery Model
+					2. By Routing & Architecture Strategy
+					3. By Special-Purpose Queue Types
+
+
+	High-Level Design Architecture:
+			Components
+				- Users
+				- CDN / Edge
+				- Load Balancer / API Gateway
+						Types of Load Balancers:	
+							1. Based on Deployment
+							2. Based on OSI Layer
+				- Application Services
+				- DataStore
+				- Message Queue
+				- Background Workers
+				- Identity / Access Service
+				- Logs & Metrics
+
+	Steps to Create a High-Level Design:
+			- Identify Requirements		:	Define functional and non-functional requirements, including scalability, security, and availability.
+			- Estimate Scale			:	Calculate expected users, traffic, storage, and bandwidth needs.
+			- Identify Major Components	:	Divide the system into major services based on business requirements.
+			- Design Communication		:	Choose APIs, messaging, or events for component interactions.
+			- Plan Data Storage			:	Select databases and define caching, replication, and data ownership.
+			- Plan Scalability			:	Use load balancing, caching, partitioning, and horizontal scaling.
+			- Plan Relaibility			:	Plan redundancy, failover, retries, timeouts, and circuit breakers.
+			- Add security control		:	Define authentication, authorization, encryption, and rate limiting.
+			- Plan Deployment			:	Decide how services will run on servers, containers, or cloud infrastructure.
+			- Add observability/Monitoring		:	Include logging, metrics, tracing, and alerts.
+			- Analyze Trade-Offs		:	Balance performance, consistency, availability, cost, and complexity.
+			- Review Architecture		:	Validate the design against requirements, workloads, and failure scenarios.
+
+	HLD Deliverables:
+			- Architecture Diagram
+			- Component Description
+			- Data Flow
+			- Communication Design
+			- Data Storage Design
+			- Deployment Overview
+			- Key Decisions and Trade-Offs
+
+	HLD Commonly Covers:
+			- System Architecture	:	Identifies major system components, services, their responsibilities, and how they work together.
+			- Communication			:	Defines how components exchange data through APIs, messaging systems, and protocols.
+			- Data Storage			:	Selects suitable databases, caching mechanisms, and storage solutions based on system needs.
+			- Scalability			:	Plans load balancing, scaling, and availability strategies to handle growing workloads.
+			- Security				:	Defines authentication, authorization, data protection, and security measures across system components.
+			- Deployment			:	Defines infrastructure, cloud services, environments, and technologies required to run the system.
+
+
+2. High Level Design Diagram
+-----------------------------
+	- A High-Level Design (HLD) diagram represents the overall architecture of a software system. It shows major components, their interactions, data storage, and external integrations without including implementation-level details.
+	- Identifies the major components and their responsibilities.
+	- Shows how services, databases, and external systems communicate.
+	- Helps teams review architectural decisions before implementation.
+
+	Key Elements of an HLD Diagram:
+			- User Interface: Web or mobile applications used to access the system.
+			- Services: Core modules responsible for business operations.
+			- APIs and Communication: Connections between services using APIs or messaging.
+			- Data Storage: Databases, caches, and storage systems.
+			- External Integrations: Third-party services such as payment gateways.
+			- Infrastructure: Load balancers, API gateways, and other supporting components.
+
+	Steps to Create an HLD Diagram:
+			1. Identify Major Components
+				- Identify the main services, databases, and external systems required for the application.
+				- Focus on components responsible for core business operations.
+				- Avoid including implementation-level details such as classes and methods.
+
+			2. Define Component Relationships
+				- Identify how components communicate and depend on one another.
+				- Identify communication methods such as REST APIs, gRPC, or messaging.
+				- Map important dependencies between services and databases.
+
+			3. Create the Initial Layout
+				- Arrange components logically to make the architecture easy to understand.
+				- Group client applications, backend services, and databases.
+				- Use clear boundaries to distinguish internal and external systems.
+
+			4. Show Communication and Data Flow
+				- Connect components using directional arrows to represent important communication paths.
+				- Label connections with communication methods where necessary.
+				- Show the main request and data flows without unnecessary details.
+
+			5. Add External Integrations and Infrastructure
+				- Include supporting components required for system functionality, scalability, and reliability.
+				- Add payment gateways, email providers, and other external APIs.
+				- Include load balancers, caches, message queues, or CDNs where required.
+
+			6. Review and Finalize
+				- Review the diagram to ensure it accurately represents the intended architecture.
+				- Verify component names, dependencies, and communication paths.
+				- Use consistent symbols and labels, and remove unnecessary details.
+
+
+
+System Architectural Styles:
+Common architectural patterns used in system design.
+=================================================================
+
+Common architectural patterns used in system design:
+	1. Monolithic Architecture
+			- Monolithic Architecture means building the entire software application as one single package, where all modules work together rather than running as separate services.
+			- All components of the application are connected and work together within one codebase.
+					User / Client
+							|
+							v
+					+--------------+
+					|  Application |
+					+--------------+
+							|
+					+--------+--------+
+					|        |        |
+					v        v        v
+				+--------+ +--------+ +----------+
+				| Login  | | User   | | Reports  |
+				| Module | | Module | | Module   |
+				+--------+ +--------+ +----------+
+					|        |        |
+					+--------+--------+
+							|
+							v
+					+-----------+
+					|  Database |
+					+-----------+
+
+			Key Characteristics
+				1. Single codebase for the entire application.
+				2. All modules are tightly integrated.
+				3. Application is deployed as one unit.
+				4. Easy to develop and test for small applications.
+				5. Changes in one module may require rebuilding and redeploying the entire application.
+
+	2. Microservices
+			- Microservices means dividing the application into multiple small, independent services, where each service performs a specific task and communicates with other services through APIs.
+			- Each service handles a specific functionality and can be developed, deployed, and maintained independently. Services communicate with each other through APIs (HTTP/REST, etc.).
+						User / Client
+								|
+								v
+						+-------------+
+						|  API Gateway|
+						+-------------+
+								|
+				+------------+------------+
+				|            |            |
+				v            v            v
+			+-----------+ +-----------+ +-----------+
+			|   Login   | | Employee  | |Attendance |
+			|  Service  | |  Service  | |  Service  |
+			+-----------+ +-----------+ +-----------+
+				|            |            |
+				v            v            v
+			+-----------+ +-----------+ +-----------+
+			|  Login DB | |Employee DB| |Attendance |
+			|           | |           | |    DB     |
+			+-----------+ +-----------+ +-----------+
+
+
+		Key Characteristics
+			1. Application is divided into small independent services.
+			2. Each service handles a specific business functionality.
+			3. Services communicate through APIs.
+			4. Each service can be deployed independently.
+			5. Each service can use its own database.
+			6. Individual services can be scaled independently.
+
+	3. MONOLITHIC vs MICROSERVICES ARCHITECTURE
+			No.  PARAMETERS          MONOLITHIC              MICROSERVICES
+			--------------------------------------------------------------
+			1.   Architecture        Single application      Multiple independent services
+
+			2.   Codebase            Usually one codebase    Separate codebases
+
+			3.   Development         All modules developed   Services developed
+									in one application      independently
+
+			4.   Deployment          Entire application     Individual services
+									deployed together       deployed independently
+
+			5.   Database            Usually shared          Each service owns
+									database                its data
+
+			6.   Communication       Internal function      REST APIs, messaging
+									calls                   systems, etc.
+
+			7.   Maintenance         Can become difficult    Individual services
+									as application grows    maintained independently
+
+			8.   Scalability         Scale entire            Scale individual
+									application             services
+
+			9.   Testing             Relatively simple       Individual and
+									initially               integration testing
+
+			10.  Debugging           Easier initially        More complex across
+															multiple services
+
+			11.  Complexity          Lower initial           Higher initial
+									complexity              complexity
+
+			12.  Fault Isolation     Failure can affect      Failures can be isolated
+									entire application     with proper design
