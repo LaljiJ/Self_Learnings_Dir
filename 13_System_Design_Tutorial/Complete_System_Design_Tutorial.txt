@@ -476,3 +476,406 @@ Common architectural patterns used in system design:
 
 			12.  Fault Isolation     Failure can affect      Failures can be isolated
 									entire application     with proper design
+
+
+	4. Event-Driven Architecture (EDA)
+			- EDA means when something happens, generate an event, and let interested modules respond to it independently.
+			- Instead of one component directly calling another, a component generates an event, and other components react to it.
+					Fingerprint Scanner
+							|
+							v
+						Event Generated
+					(FingerprintDetected)
+							|
+							v
+						Event Handler
+							|
+						+-----+------+
+						|            |
+						v            v
+					Attendance    Notification
+					Module        Module
+						|            |
+						v            v
+					Mark Entry    Send Alert
+
+		
+	5. Event-Driven Architecture in an E-commerce System(EDA)
+			- Event-Driven Architecture is used in e-commerce systems to allow different modules to communicate through events instead of directly depending on each other.
+							Customer
+								|
+								v
+							Place Order
+								|
+								v
+							Order Service
+								|
+								v
+						OrderPlaced Event
+								|
+								v
+							Event Broker
+								|
+					+----------+----------+
+					|          |          |
+					v          v          v
+				Payment     Inventory  Notification
+				Service     Service     Service
+					|          |          |
+					v          v          v
+				Process     Update      Send Email
+				Payment     Stock       / SMS
+					|
+					v
+				PaymentCompleted Event
+					|
+					v
+				Order Service
+					|
+					v
+				Update Order Status
+
+
+	6. Serverless Architecture
+			- Serverless Architecture is a cloud computing model where developers build and run applications without managing physical servers or server infrastructure.
+			- The cloud provider manages the servers, operating system, scaling and infrastructure.
+			- Important: Serverless doesn't mean there are no servers. It means you don't need to manage them.
+							Customer
+								|
+								v
+						Upload Product Image
+								|
+								v
+							Cloud Storage
+								|
+								v
+							Event Trigger
+								|
+								v
+						Serverless Function
+							(Image Processing)
+								|
+								v
+							Cloud Storage
+								|
+								v
+						Display Image
+
+	
+	7. Stateless and Stateful Systems in System Design
+			- In simple terms, the difference is whether a system remembers information about previous requests or interactions.
+
+		I. Stateless System
+			- A Stateless System does not remember previous requests. Every request is treated independently.
+			- The client must provide all the required information with each request.
+			- Example: Login API
+				Suppose a user sends a login request:
+				1. User sends username and password.
+				2. Server verifies credentials.
+				3. Server returns a response.
+				4. The server does not maintain the user's login session between requests.
+			- Real-world examples: REST APIs, HTTP requests (HTTP itself is stateless), Calculator applications, Serverless functions
+		
+		II. Stateful System
+			- A Stateful System remembers previous interactions or maintains information about a user's session.
+			- The system uses previously stored information to process future requests.
+			- Example: Online Shopping Cart
+				Suppose a customer adds products to a shopping cart:
+				1. User adds a mobile phone.
+				2. Server stores the cart information in a session.
+				3. User adds headphones.
+				4. Server remembers the mobile phone and headphones.
+				5. User opens the cart and sees both products.
+			- Real-world examples: Online shopping carts, Banking sessions, SSH connections, TCP connections
+
+
+	8. Stateful Vs Stateless Architecture 
+			+------------------+----------------------------------+----------------------------------+
+			| Feature          | Stateless                        | Stateful                         |
+			+------------------+----------------------------------+----------------------------------+
+			| Memory           | Doesn't maintain session state   | Maintains session state          |
+			| Requests         | Independent                      | May depend on previous requests  |
+			| Scalability      | Easier                           | More complex                     |
+			| Load Balancing   | Easy                             | May require session management   |
+			| Failure Recovery | Easier to redirect requests      | May need state recovery          |
+			| Example          | REST API                         | Shopping cart session            |
+			+------------------+----------------------------------+----------------------------------+
+
+	
+	9. Pub/Sub Architecture (Publish/Subscribe)
+			- Pub/Sub (Publish/Subscribe) Architecture is a messaging pattern where different components communicate through messages without directly depending on each other.
+				Publisher: Sends or publishes messages.
+				Subscriber: Receives messages.
+				Message Broker: Receives messages from publishers and distributes them to interested subscribers.
+				Topic: A category or channel where messages are published.
+								Customer
+									|
+									v
+								Order Service
+									|
+									| Publish
+									v
+							+--------------+
+							| Message      |
+							| Broker       |
+							| (Topic)      |
+							+--------------+
+									|
+						+----------+----------+
+						|          |          |
+						v          v          v
+					Payment    Inventory  Notification
+					Service    Service    Service
+						|          |          |
+						v          v          v
+					Process    Update     Send Email
+					Payment    Stock      / SMS
+
+			- Pub/Sub vs Point-to-Point Communication
+					Point-to-Point:
+					Publisher ---------> Receiver
+
+
+					Pub/Sub:
+									+----> Subscriber 1
+									|
+					Publisher --> Broker ----> Subscriber 2
+									|
+									+----> Subscriber 3
+
+	
+
+
+Scalability 
+Learn how systems handle increasing users, traffic, and data.
+=================================================================================
+
+	1. Scalability in System Design
+		- Scalability is the ability of a system to handle an increase in users, requests, traffic, or data without significantly affecting its performance.
+		- Simple word:	When more users start using your application, the system should continue working efficiently.
+	
+		Real-World Example: E-commerce Application:
+			Initially:
+					- 100 users access the application.
+					- 1 server handles all requests.
+					- Application works smoothly.
+			After some time:
+					- 10,000 users access the application.
+					- Server becomes overloaded.
+					- Response time increases.
+					- Application may crash.
+			Solution: Scale the system to handle more users.
+
+		- Types of Scalability
+				A. Vertical Scaling (Scale Up)
+					- Increase the capacity of an existing server by adding more resources.
+					       Before Scaling
+							+-------------+
+							|   Server    |
+							|   2 CPU     |
+							|   4 GB RAM  |
+							+-------------+
+
+							After Scaling
+							+-------------+
+							|   Server    |
+							|   8 CPU     |
+							|   16 GB RAM |
+							+-------------+
+
+				B. Horizontal Scaling (Scale Out)
+					- Increase system capacity by adding more servers.
+					              Users
+									|
+									v
+								Load Balancer
+									|
+							+--------+--------+
+							|        |        |
+							v        v        v
+						Server 1 Server 2 Server 3
+							|        |        |
+							+--------+--------+
+									|
+									v
+								Database
+
+
+	2. Horizontal and Vertical Scaling | System Design
+		- Scaling means increasing the capacity of a system to handle more users, requests, and workloads.
+			+------------------+--------------------------+--------------------------+
+			| Feature          | Vertical Scaling         | Horizontal Scaling       |
+			+------------------+--------------------------+--------------------------+
+			| Meaning          | Increase server power    | Add more servers         |
+			| Approach         | Scale Up                 | Scale Out                |
+			| Hardware         | One powerful server      | Multiple servers         |
+			| CPU/RAM          | Increase existing        | Add resources via nodes  |
+			| Complexity       | Low                      | Higher                   |
+			| Load Balancer    | Usually not required     | Usually required         |
+			| Availability     | Single server risk       | Supports redundancy     |
+			| Cost             | Can become expensive     | Flexible                 |
+			| Example          | 4GB to 16GB RAM          | 1 server to 5 servers    |
+			+------------------+--------------------------+--------------------------+
+
+	
+	3. Choosing the Right Scalability Approach
+		- When designing a system, we need to decide whether to use Vertical Scaling, Horizontal Scaling, or both.
+			+----------------------+----------------------+----------------------+
+			| Requirement          | Vertical Scaling     | Horizontal Scaling   |
+			+----------------------+----------------------+----------------------+
+			| Small Application    | Recommended         | Usually unnecessary |
+			| High Traffic         | Limited             | Recommended         |
+			| Simple Architecture  | Recommended         | More complex        |
+			| High Availability    | Limited             | Recommended         |
+			| Quick Upgrade        | Recommended         | Requires setup      |
+			| Millions of Users    | May be insufficient | Recommended         |
+			| Hardware Limitation  | Major limitation    | Add more servers    |
+			| Load Distribution    | Not required        | Commonly required   |
+			+----------------------+----------------------+----------------------+
+
+	
+	4. Guide for Designing Highly Scalable Systems
+		- A Highly Scalable System is a system that can handle a growing number of users, requests, and data without significantly degrading performance.
+		- 1. Understand System Requirements
+			Before designing a system, identify its requirements.
+				A. Functional Requirements
+				B. Non-Functional Requirements
+		- 2. Use Horizontal Scaling
+			Instead of depending on one powerful server, add multiple application servers.
+		- 3. Use Load Balancing
+			- A Load Balancer distributes incoming requests across multiple servers.
+			- Popular technologies:	Nginx, HAProxy, AWS Elastic Load Balancing
+		- 4. Implement Caching
+			- Caching stores frequently accessed data in fast storage.
+			- Instead of requesting the same information from the database repeatedly, the application retrieves it from the cache.
+			- Popular caching technology: Redis
+		- 5. Database Scaling
+			- As users increase, database traffic also increases.
+			- There are several approaches.
+				A. Database Replication
+						- Maintain multiple copies of database data.
+						             Application
+										|
+										v
+									Primary DB
+										|
+									Replication
+										|
+								+-------+-------+
+								|               |
+								v               v
+							Replica 1       Replica 2
+
+				B. Database Sharding
+						- Divide a large database into smaller databases.
+						          User Database
+										|
+							+--------+--------+
+							|        |        |
+							v        v        v
+							Shard 1  Shard 2  Shard 3
+							User     User     User
+							1-1000   1001-    2001-
+									2000     3000
+
+		- 6. Use Asynchronous Processing
+			- Not every operation needs to happen immediately.
+			- Use message queues to process background tasks.
+			             Customer
+							|
+							v
+						Order Service
+							|
+							v
+						Message Queue
+							|
+					+------+------+------+
+					|             |      |
+					v             v      v
+				Payment      Inventory  Email
+				Service      Service    Service
+			- Popular technologies:	Apache Kafka, RabbitMQ, Amazon SQS
+
+		- 7. Use CDN (Content Delivery Network)
+			- A CDN delivers static content from geographically distributed servers.
+			- Examples:	Images, Videos, CSS files, JavaScript files
+				Suppose a user in India accesses an application hosted in the USA.
+				Without CDN, content travels from the USA.
+				With CDN, content can be delivered from a nearby CDN location.
+
+		- 8. Use Stateless Application Servers
+			- Application servers should ideally avoid storing individual user sessions locally.
+			- Instead, store session information in shared storage such as Redis or a database.
+			- This allows requests from the same user to reach different servers.
+			              User
+							|
+							v
+					Load Balancer
+							|
+					+-----+-----+
+					|           |
+					v           v
+				Server 1    Server 2
+					|           |
+					+-----+-----+
+							|
+							v
+					Redis / DB
+					Shared Session
+
+		- 9. Monitoring and Logging
+			- A scalable system needs continuous monitoring.
+			- Monitor:	CPU Usage, RAM Usage, Response Time, Request Rate, Error Rate, Network Usage, Database Load, etc...
+
+		- 10. Complete Highly Scalable System Architecture
+			- Let's combine all these concepts into one e-commerce architecture.
+			                    USERS
+								|
+								v
+							+----------+
+							|   CDN    |
+							+----------+
+								|
+								v
+							+-------------+
+							| Load        |
+							| Balancer    |
+							+-------------+
+								|
+					+----------+----------+
+					|          |          |
+					v          v          v
+					Server 1   Server 2   Server 3
+					|          |          |
+					+----------+----------+
+								|
+						+-------+-------+
+						|               |
+						v               v
+					Redis Cache      API Services
+										|
+							+----------+----------+
+							|          |          |
+							v          v          v
+							Order     Payment   Inventory
+							Service   Service   Service
+							|          |          |
+							+----------+----------+
+										|
+										v
+									Message Queue
+										|
+										v
+								Background Jobs
+										|
+										v
+									Database
+										|
+								+------+------+
+								|             |
+								v             v
+							Primary DB   Replica DB
+
+
+	5. Primary Scalability Bottlenecks in System Design
+		- 
