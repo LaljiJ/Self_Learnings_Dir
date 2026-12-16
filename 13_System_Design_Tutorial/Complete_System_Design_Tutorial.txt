@@ -878,4 +878,204 @@ Learn how systems handle increasing users, traffic, and data.
 
 
 	5. Primary Scalability Bottlenecks in System Design
-		- 
+
+		1. What Are Scalability Bottlenecks?
+			- A scalability bottleneck is a component or resource in a system that limits the system's ability to handle increasing workloads.
+			- When the number of users, devices, requests, or data increases, some components may become overloaded.
+
+			For example:
+				- Imagine an embedded device management system:
+					100 devices send data to the server.
+					Each device sends 10 requests per minute.
+					The server handles 1,000 requests per minute.
+				- Now increase the number of devices to 10,000.
+				- The server must handle 100,000 requests per minute.
+				- If the server cannot process that many requests, the system experiences a scalability bottleneck.
+				- Goal: Identify which component limits performance and improve its capacity.
+		
+		2. Primary Scalability Bottlenecks
+			- 1. CPU Bottleneck
+			- 2. Memory Bottleneck
+			- 3. Database Bottleneck
+
+
+
+
+Databases in Designing Systems  
+Learn how databases and storage systems are selected, designed, and scaled.
+=================================================================================
+
+1. Designing the Database
+--------------------------
+	- Database design means deciding what data to store, how to organize it, how to retrieve it efficiently, and how to handle future growth.
+
+	1. Identify Requirements
+		- First, identify what information the application needs.
+		- Example:
+			- Employee registration
+			- Employee attendance
+			- IN/OUT records
+			- Shift management
+			- Attendance reports
+
+	2. Identify Entities (Tables)
+		- Divide the application data into logical tables.
+				| Table 	| Important columns |
+				|-----------|---------------------|
+				| Employee 	| employee_id, name, department |
+				| Attendance | attendance_id, employee_id, date, status |
+				| Punch 	 | punch_id, employee_id, timestamp, direction |
+				| Department | department_id, department_name |
+
+	3. Define Relationships
+		- Connect tables using Primary Keys (PK) and Foreign Keys (FK).
+
+	4. Choose Database Type
+		- MySQL  		Employee management
+		- PostgreSQL	Banking and transactional systems
+		- MongoDB		Flexible document storage
+		- Redis			Caching and session management
+		- Cassandra		Large-scale event storage
+
+	5. Database Optimization
+		- When data increases, optimize database performance.
+			Normalization		Avoid duplicate employee information
+			Denormalization		Store frequently required information together
+			Indexing			Quickly search attendance using employee_id
+			Caching	Store 		frequently accessed employee details in Redis
+			Partitioning		Divide attendance records by month
+			Sharding			Distribute records across multiple database servers
+			Replication			Maintain database copies for availability
+
+	6. Database Scaling
+		- Suppose your application initially has 100 employees but grows to 10 lakh employees.
+			- Vertical Scaling
+			- Horizontal Scaling
+
+	7. Database Reliability and Security
+		- In production systems, consider:
+			- ACID transactions.
+			- Database backup and recovery.
+			- User access permissions.
+			- Data encryption.
+			- Data consistency.
+			- Schema version management.
+
+		
+2. Types of Database
+---------------------
+
+	1. Relational Database (SQL)
+		- Stores data in tables (rows and columns) with predefined schemas and relationships.
+		- Examples: PostgreSQL, MySQL, Oracle, SQLite.
+				Query:	SELECT * FROM employee WHERE employee_id = 101;
+		- When to choose: When data has structured relationships and requires strong consistency.
+
+	2. Document Database
+		- Stores data in JSON-like documents instead of traditional tables.
+		- Example:
+			{
+				"employee_id": 101,
+				"name": "Rahul",
+				"department": "IT",
+				"skills": ["C++", "Linux", "Embedded"]
+			}
+			Examples: MongoDB, CouchDB.
+		- When to choose: When records have different structures and flexible schemas are useful.
+
+	3. Key-Value Database
+		- Stores information as a key and its corresponding value.
+		- Example:
+				Key                 Value
+				--------------------------------
+				user:101            Rahul
+				session:101         active
+				device:101          online
+			Examples: Redis, Amazon DynamoDB (supports key-value and document models).
+		- When to choose: When you need extremely fast lookups using unique keys.
+
+	4. Wide-Column Database
+		- Stores data in rows and flexible column families. Different rows can have different columns.
+		- Examples: Apache Cassandra, HBase.
+		- When to choose: When handling massive distributed datasets with high write throughput.
+
+	5. Graph Database
+		- Stores information using nodes and relationships (edges).
+		- Examples: Neo4j, Amazon Neptune.
+		- When to choose: When relationships between entities are more important than traditional table queries.
+
+	6. Time-Series Database
+		- Designed to store data associated with timestamps.
+		- Examples: InfluxDB, TimescaleDB.
+		- When to choose: When continuously storing and querying time-based data.
+
+	7. In-Memory Database
+		- Stores frequently accessed data in RAM instead of relying primarily on disk storage.
+		- Examples: Redis, Memcached.
+
+
+3. Choosing a Database - SQL or NoSQL 
+--------------------------------------
+	- The main objective is to select a database based on application requirements, data structure, consistency, performance and scalability.
+
+	1. SQL Database
+		- SQL databases store structured data in tables with predefined schemas.
+		- Examples: PostgreSQL, MySQL, Oracle
+
+	2. NoSQL Database
+		- NoSQL databases support flexible data models such as documents, key-value pairs, column families and graphs.
+		- Examples: MongoDB, Cassandra, Redis
+		- Suppose different biometric devices have different configurations.
+
+	3. SQL vs NoSQL Comparison
+			| Sr. No. | Parameter        | SQL                                      | NoSQL                                             |
+			|---------|------------------|------------------------------------------|---------------------------------------------------|
+			| 1       | Data Structure   | Tables (Rows and Columns)               | Documents, Key-Value, Graphs, Wide-Column         |
+			| 2       | Schema           | Fixed / Predefined Schema                | Flexible / Dynamic Schema                         |
+			| 3       | Relationships    | Foreign Keys and JOINs                   | References, Embedding, or Application Logic       |
+			| 4       | Transactions     | Strong ACID Transaction Support          | Depends on Database Implementation               |
+			| 5       | Consistency      | Strong Consistency                       | Strong or Eventual Consistency                    |
+			| 6       | Scaling          | Primarily Vertical; Horizontal Possible | Generally Designed for Horizontal Scaling        |
+			| 7       | Query Language   | Standard SQL                             | Database-Specific Query Languages or APIs        |
+			| 8       | Data Model       | Relational Data Model                    | Non-Relational Data Models                        |
+			| 9       | Best Suited For  | Structured Data and Complex Relationships | Large-Scale, Flexible, and Distributed Data    |
+			| 10      | Examples         | PostgreSQL, MySQL, Oracle, SQL Server    | MongoDB, Cassandra, Redis, DynamoDB               |
+
+		
+
+4. File and Database Storage Systems
+-------------------------------------
+	- In system design, we need to decide where to store data, how to access it, and how to manage it efficiently.
+	- There are two major storage approaches:
+		1. File Storage System
+		2. Database Storage System
+
+1. File Storage System
+	- Stores data as individual files inside directories and subdirectories.
+	- Practical example:	Suppose your biometric device captures employee photographs and generates logs.
+			/opt/BionicXstremApp/
+				|
+				|-- images/
+				|     |-- employee_101.jpg
+				|     |-- employee_102.jpg
+				|
+				|-- logs/
+				|     |-- application.log
+				|     |-- error.log
+				|
+				|-- config/
+					|-- network.json
+					|-- device.json
+	- Your C++ application directly reads and writes these files.
+
+2. Database Storage System
+	- Stores structured information using a Database Management System (DBMS).
+	- Practical example: Suppose your biometric device manages employees and attendance.
+		Employee table:
+		Attendance table:
+	- Your application communicates with the database using SQL queries.
+		SELECT * FROM employee WHERE employee_id = 101;
+
+
+5. Database Replication in System Design 
+-----------------------------------------
