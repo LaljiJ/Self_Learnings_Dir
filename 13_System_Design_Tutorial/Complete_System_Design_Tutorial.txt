@@ -1387,3 +1387,75 @@ Learn how incoming traffic is distributed across multiple servers.
 
 
 
+
+Latency, Throughput and Caching
+Learn techniques for improving system performance and reducing response time.
+================================================================================
+
+1. Latency and Throughput
+-----------------------------------------
+	- TODO
+
+
+2. Caching in System Design
+-----------------------------------------
+	- TODO
+	
+
+3. Distributed Cache
+-----------------------------------------
+	- TODO
+	
+
+4. Design Distributed Cache
+-----------------------------------------
+	- TODO
+	
+
+5. Edge Caching
+-----------------------------------------
+	- TODO
+	
+
+6. CDN Vs Edge Server
+-----------------------------------------
+	- TODO
+	
+
+7. Cache Eviction Policies
+-----------------------------------------
+	- TODO
+	
+
+8. Cold and Warm Cache in System Design
+-----------------------------------------
+	- TODO
+	
+
+
+
+
+API Gateway, Message Queues & Rate Limiting
+Focuses on orchestrating communication, queuing messages, and limiting traffic in scalable systems.
+===================================================================================================
+
+1. API Gateway
+------------------------
+	- TODO
+
+
+2. Message Queues
+------------------------
+	- TODO
+
+
+3. Rate Limiting
+------------------------
+	- TODO
+
+	
+4. Rate Limiting Algorithm
+------------------------
+	- TODO
+
+	
