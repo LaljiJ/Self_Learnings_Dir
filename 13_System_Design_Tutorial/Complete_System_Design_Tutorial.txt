@@ -1079,3 +1079,311 @@ Learn how databases and storage systems are selected, designed, and scaled.
 
 5. Database Replication in System Design 
 -----------------------------------------
+	- TODO
+
+
+
+6. Database Sharding 
+---------------------
+	- TODO
+
+
+
+7. Data Partitioning
+---------------------
+	- TODO
+
+
+
+8. Block, Object, and File Storage 
+----------------------------------
+	- TODO
+
+
+
+9. Normalization Process in DBMS 
+---------------------------------
+	- TODO
+
+
+
+10. SQL Query Optimization 
+---------------------------
+	- TODO
+
+
+
+
+11.Denormalization in Databases 
+--------------------------------
+	- TODO
+
+
+
+12. Intro to Redis 
+-------------------
+	- TODO
+
+
+
+
+Consistency, Availability, Reliability & Maintainability
+Core system qualities that impact user experience and system health.
+============================================================================
+
+1. Availability in System Design 
+---------------------------------
+	- Availability is one of the most important characteristics of a distributed system. It defines how much time a system remains operational and accessible to users when they need it.
+	- In simple words:	Availability means the system should be accessible and provide services whenever users request them.
+
+	1. Real-world example
+		Consider an online banking application.
+			- A customer wants to check their account balance.
+			- The customer opens the banking application.
+			- The server processes the request.
+			- The application displays the account balance.
+
+		If the application works, the system is Available.
+		If the server is down and the customer cannot access the application, the system is Unavailable.
+
+	2. Availability formula
+			Availability = Uptime / Uptime + Downtime x 100
+
+	3. Understanding Availability Nines
+			| Availability 	| Name 			| Maximum Downtime Per Year |
+			|---------------|----------------|---------------------------|
+			| 90% 			| One Nine 		| 36.5 days 				|
+			| 99% 			| Two Nines 	| 3.65 days 				|
+			| 99.9% 		| Three Nines 	| 8.76 hours 				|
+			| 99.99% 		| Four Nines 	| 52.6 minutes 				|
+			| 99.999% 		| Five Nines 	| 5.26 minutes 				|
+			| 99.9999% 		| Six Nines 	| 31.5 seconds 				|
+
+	4. How to achieve High Availability?
+		A. Redundancy
+			- Redundancy means having backup components available when the primary component fails.
+						   User
+							|
+							v
+						Load Balancer
+							|
+					+-----+-----+
+					|           |
+					v           v
+				Server 1     Server 2
+				(Primary)    (Backup)
+					|
+					Failure
+					|
+					v
+				Server 2 handles requests
+
+		B. Load Balancing
+			- Distributes incoming requests across multiple servers.
+
+		C. Database Replication
+			- Maintains copies of database data on multiple database servers.
+					Application
+							|
+							v
+					Primary DB
+							|
+					Replication
+							|
+					+----+----+
+					|         |
+					v         v
+					Replica 1  Replica 2
+			- If the primary database fails, a replica can be promoted, provided appropriate failover mechanisms are configured.
+
+		D. Automatic Failover
+			- Automatically switches operations from a failed component to a healthy backup.
+
+		E. Health Monitoring
+			- Continuously checks whether servers and services are working.
+
+	5. Availability vs Reliability
+			| Parameter 	| Availability 								| Reliability 						|
+			|---------------|-------------------------------------------|-----------------------------------|
+			| Meaning 		| System is accessible and operational 		| System operates without failure 	|
+			| Focus 		| Reducing downtime 						| Preventing failures 				|
+			| Measurement 	| Uptime percentage 						| Failure frequency / MTBF 			|
+			| Example 		| Server recovers quickly after failure 	| Server runs without failure for a long time |
+
+	6. Important terms in Availability
+		- MTBF (Mean Time Between Failures)	:	Average operating time between failures.
+		- MTTR (Mean Time To Repair/Recover):	Average time required to restore the system after a failure.
+
+
+2. Achieving High Availability
+-------------------------------
+
+1. What is High Availability?
+	- High Availability (HA) is the ability of a system to remain operational and accessible for users with minimal downtime, even when one or more components fail.
+	- High Availability means keeping an application or service running continuously, even if some servers, databases, or network components fail.
+
+
+2. Without High Availability vs With High Availability
+	A. Without High Availability
+					Users
+						|
+						v
+				Application
+					Server
+						|
+						X
+					Failure
+
+				Application Unavailable
+		- Problem: A single server failure makes the entire application unavailable.
+		- This is called a Single Point of Failure (SPOF).
+
+	B. With High Availability
+					Users
+					|
+					v
+				Load Balancer
+					|
+				+------+------+
+				|             |
+				v             v
+			Server 1       Server 2
+			Active         Active
+				|             |
+				+------+------+
+					|
+					v
+				Database
+
+
+3. Important Components of High Availability
+		- There are several components used to achieve High Availability.
+				+------------------------+------------------------------------------------------+
+				| Component              | Purpose                                              |
+				+------------------------+------------------------------------------------------+
+				| Load Balancer          | Distributes traffic across multiple servers.         |
+				| Redundancy             | Provides backup components to avoid single points   |
+				|                        | of failure.                                          |
+				| Failover               | Switches traffic to another healthy component when  |
+				|                        | the primary component fails.                         |
+				| Health Check           | Monitors server health and availability.            |
+				| Database Replication   | Maintains multiple copies of database data.         |
+				| Backup                 | Helps recover lost or corrupted data.               |
+				| Monitoring             | Detects failures and performance issues.            |
+				+------------------------+------------------------------------------------------+
+
+
+4. Types of High Availability Architecture
+		A. Active-Active Architecture
+				- In Active-Active architecture, multiple servers work simultaneously.
+								Users
+								|
+								v
+							Load Balancer
+								|
+							+------+------+
+							|             |
+							v             v
+						Server 1       Server 2
+						ACTIVE         ACTIVE
+							|             |
+							+------+------+
+								|
+								v
+								Database
+
+		B. Active-Passive Architecture
+				- In Active-Passive architecture, one server handles requests while another remains on standby.
+							Users
+								|
+								v
+						Load Balancer
+								|
+								v
+						Server 1
+							ACTIVE
+								|
+								X
+							Failure
+								|
+								v
+						Server 2
+							PASSIVE
+							(Backup)
+
+
+3. Consistency in System Design 
+--------------------------------
+	- TODO
+
+
+
+4. Consistency pattern 
+-----------------------
+	- TODO
+
+
+
+5. CAP Theorem 
+---------------
+	- TODO
+
+
+6. Reliability in System Design
+-------------------------------
+	- TODO
+
+
+7. Fault Tolerance in System Design 
+------------------------------------
+	- TODO
+
+
+
+8. Maintainability
+-------------------
+	- TODO
+
+
+
+
+Load Balancing
+Learn how incoming traffic is distributed across multiple servers.
+======================================================================
+
+1. Load Balancer
+-------------------
+	- TODO
+
+
+2. Types of Load Balancer
+-------------------------
+	- TODO
+
+
+3. Load Balancing Algorithms
+----------------------------
+	- TODO
+
+
+4. Concurrency and Parallelism
+--------------------------------
+	- TODO
+
+
+5. Stateless Vs Stateful Load Balancing
+-----------------------------------------
+	- TODO
+
+
+6. Load Balancing Vs Failover
+-------------------------------
+	- TODO
+
+
+7. Consistent Hashing
+------------------------
+	- TODO
+
+
+
