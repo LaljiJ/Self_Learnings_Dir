@@ -1459,3 +1459,368 @@ Focuses on orchestrating communication, queuing messages, and limiting traffic i
 	- TODO
 
 	
+
+
+
+Protocols, CDN, Proxies & WebSockets
+Networking, caching, and real-time communication fundamentals.
+==================================================================
+
+1. Communication Protocols 
+---------------------------
+	- Communication protocols are a set of rules that define how two or more devices, applications, or systems communicate and exchange data.
+	- A communication protocol defines:
+		- How data is sent.
+		- How data is received.
+		- How devices identify each other.
+		- How errors are handled.
+		- How communication security is maintained.
+
+	- 1. Types of Communication Protocols
+			+------------+------------------------------------------+------------------------------------------------------+
+			| Protocol   | Full Form                                | Purpose                                              |
+			+------------+------------------------------------------+------------------------------------------------------+
+			| HTTP       | Hypertext Transfer Protocol              | Communication between web browsers and servers      |
+			| HTTPS      | Hypertext Transfer Protocol Secure       | Secure communication over HTTP                       |
+			| TCP        | Transmission Control Protocol            | Reliable data transmission                           |
+			| UDP        | User Datagram Protocol                   | Fast, connectionless data transmission               |
+			| MQTT       | Message Queuing Telemetry Transport      | Lightweight IoT communication                       |
+			| WebSocket  | WebSocket Protocol                       | Real-time, two-way communication                     |
+			| FTP        | File Transfer Protocol                   | File transfer between systems                        |
+			| SSH        | Secure Shell                             | Secure remote device access                          |
+			| CoAP       | Constrained Application Protocol          | Communication with resource-constrained IoT devices |
+			| gRPC       | Google Remote Procedure Call             | High-performance service-to-service communication    |
+			+------------+------------------------------------------+------------------------------------------------------+
+
+	- 2. How Communication Protocols Work
+				User
+					|
+					v
+				Web Browser
+					|
+					| HTTP/HTTPS Request
+					|
+					v
+				Web Server
+					|
+					| Process Request
+					|
+					v
+				Database
+					|
+					| Response
+					|
+					v
+				Web Server
+					|
+					| HTTP/HTTPS Response
+					|
+					v
+				Web Browser
+
+			- Example:	You open https://example.com.
+				1. Browser creates an HTTP request.
+				2. HTTPS encrypts the communication.
+				3. Server receives the request.
+				4. Server processes it.
+				5. Server sends an HTTP response.
+				6. Browser displays the webpage.
+
+	- 3. Synchronous vs Asynchronous Communication
+			A. Synchronous Communication
+				- The sender waits until the receiver responds.
+					Client                Server
+					|                      |
+					|---- Request -------->|
+					|                      |
+					|                 Processing
+					|                      |
+					|<---- Response -------|
+					|                      |
+					Continue execution
+				- Examples: HTTP request-response, REST API calls, RPC calls.
+
+			B. Asynchronous Communication
+				- The sender does not need to wait for the receiver to finish processing.
+					Producer
+						|
+						| Send Message
+						v
+					Message Queue
+						|
+						v
+					Consumer
+						|
+						v
+					Process Message	
+				- Examples:	MQTT messaging, RabbitMQ, Apache Kafka, Background job processing.
+
+	- 4. Practical Example: Your BionicXtreme11 Project
+				Next.js Web UI
+					|
+					| HTTP Request
+					v
+				C# Backend (:5000)
+					|
+					| HTTP Request
+					v
+				Firefly Board (:8080)
+					|
+					v
+				Embedded SDK (C++)
+					|
+					v
+				Hardware (LED, GPIO, Relay)
+			
+			- When you click the Green LED ON button:
+				1. Next.js sends an HTTP request.
+				2. C# backend forwards the request to the board.
+				3. Board HTTP server receives the request.
+				4. Embedded SDK executes the LED operation.
+				5. Board returns success or error.
+				6. C# backend returns the response to Next.js.
+
+	- 5. Which Protocol Should You Learn?
+		- For embedded Linux and system design, I recommend learning in this order:
+			TCP/IP		-	Network fundamentals
+			HTTP/HTTPS	-	Web application communication
+			REST API	-	Client-server architecture
+			WebSocket	-	Real-time communication
+			MQTT		-	IoT communication
+			UDP			-	Low-latency communication
+			gRPC		-	Microservices communication
+
+
+
+2. Domain Name System
+------------------------
+	- DNS (Domain Name System) is a system that converts human-readable domain names into IP addresses.
+	- In simple words:	
+			- DNS works like a phonebook of the internet.
+			- We remember website names such as:	google.com, youtube.com, amazon.com
+			- But computers communicate with each other using IP addresses.
+			- DNS translates domain names into IP addresses so that computers can find the correct servers.
+
+	1. Structure of DNS
+                    Root Domain (.)
+                           |
+             +-------------+-------------+
+             |             |             |
+           .com           .org          .in
+             |             |             |
+          google         wikipedia      amazon
+             |             |             |
+            www           www            www
+
+		Root Domain: The highest level of the DNS hierarchy, represented by a dot (.).
+		Top-Level Domain (TLD): The domain extension, such as .com, .org, or .in.
+		Second-Level Domain: The level directly below the TLD, such as example in example.com.
+		Subdomain: A subdivision of a domain, such as mail.example.com.
+		Hostname:	Identifies a specific host or service such as www
+
+	2. Types of TLDs(Top Level Domains)
+			+----------------------+---------------------------------+------------------------------------------------------+-------------------------+
+			| Type                 | Full Form                       | Purpose                                              | Examples                |
+			+----------------------+---------------------------------+------------------------------------------------------+-------------------------+
+			| gTLD                 | Generic Top-Level Domain        | Used for general purposes                            | .com, .org, .net        |
+			| ccTLD                | Country Code Top-Level Domain   | Represents a specific country                        | .in, .uk, .us           |
+			| sTLD                 | Sponsored Top-Level Domain      | Restricted to specific communities or organizations | .edu, .gov, .mil        |
+			| Infrastructure TLD   | Infrastructure Top-Level Domain | Used for internet infrastructure                     | .arpa                   |
+			| New gTLD             | New Generic Top-Level Domain    | Provides additional domain name options              | .app, .shop, .blog      |
+			+----------------------+---------------------------------+------------------------------------------------------+-------------------------+
+
+	3. Components of DNS:
+		| DNS Server 				| Purpose 													 |
+		|---------------------------|-------------------------------------------------------------
+		| DNS Resolver 				| Receives DNS queries from clients and finds the IP address |
+		| Root Name Server 			| Directs queries to the appropriate TLD server 			 |
+		| TLD Name Server 			| Provides information about authoritative name servers 	 |
+		| Authoritative Name Server | Stores DNS records and provides the actual DNS information |
+
+	4. How DNS Works
+		- Suppose you enter:	www.google.com
+				User / Browser
+						|
+						|
+				www.google.com
+						|
+						v
+				DNS Resolver
+						|
+						v
+					Root Server
+						|
+						v
+					.com TLD Server
+						|
+						v
+				Authoritative DNS Server
+						|
+						v
+				IP Address Returned
+						|
+						v
+				Browser Connects
+						|
+						v
+					Google Website
+
+	5. Common DNS Record Types
+		+--------+-----------------------+------------------------------------------------------+
+		| Record | Full Form             | Purpose                                              |
+		+--------+-----------------------+------------------------------------------------------+
+		| A      | Address Record        | Maps domain to IPv4 address                          |
+		| AAAA   | IPv6 Address Record   | Maps domain to IPv6 address                          |
+		| CNAME  | Canonical Name        | Creates an alias for another domain                 |
+		| MX     | Mail Exchange         | Specifies mail servers                               |
+		| NS     | Name Server           | Identifies authoritative DNS servers                |
+		| TXT    | Text Record           | Stores text information, often for verification     |
+		| PTR    | Pointer Record        | Maps IP address to domain name                       |
+		| SOA    | Start of Authority    | Contains DNS zone administrative information        |
+		+--------+-----------------------+------------------------------------------------------+
+
+
+3. DNS Caching 
+----------------
+	- DNS Caching is the process of temporarily storing DNS lookup results (domain names and their corresponding IP addresses) so that future requests can be resolved faster.
+
+	- TODO
+
+
+
+4. Flushing(Reset) of DNS Cache
+--------------------------------
+	-TODO
+
+
+
+5. Time to Live(TTL) 
+----------------------
+	-TODO
+
+
+6. Content Delivery Network(CDN) 
+---------------------------------
+	-TODO
+
+
+7. Proxies in System Design 
+----------------------------------
+	- A Proxy Server is an intermediate server that sits between a client and a destination server and forwards requests and responses.
+	- In simple words:	A proxy works like a middleman between two systems.
+	- Instead of communicating directly, the client sends a request to the proxy, and the proxy forwards that request to the destination server.
+
+	1. Why Do We Need a Proxy?
+			- 1. Security – Protect servers and clients.
+			- 2. Privacy – Hide the original client's IP address.
+			- 3. Performance – Cache frequently requested data.
+			- 4. Load Balancing – Distribute traffic across multiple servers.
+			- 5. Access Control – Allow or block specific requests.
+			- 6. Monitoring – Track and log network traffic.
+
+	2. How Does a Proxy Work?
+			Client
+				|
+				| Request
+				v
+			Proxy Server
+				|
+				| Forward Request
+				v
+			Destination Server
+				|
+				| Response
+				v
+			Proxy Server
+				|
+				| Forward Response
+				v
+				Client
+
+		- Example:
+			You want to access www.google.com.
+				1. Your browser sends a request to the proxy.
+				2. The proxy receives the request.
+				3. The proxy forwards it to Google.
+				4. Google processes the request.
+				5. Google sends the response to the proxy.
+				6. The proxy returns the response to your browser.
+
+	3. Purpose of Proxy Servers
+		- Proxy servers serve several purposes depending on their type and configuration.
+			Content Filtering: Blocks access to restricted websites or content categories.
+			IP Masking: Can hide the client's IP address from destination servers.
+			Access Control: Restricts access to resources based on configured policies.
+			Security: Supports request filtering, TLS termination, and rate limiting.
+			Load Balancing: Distributes incoming requests across multiple backend servers.
+			Caching: Stores cacheable responses to reduce repeated server requests and bandwidth consumption.
+
+
+8. Forward Proxy vs Reverse Proxy 
+----------------------------------
+	- There are two major types of proxies: Forward Proxy , Reverse Proxy
+
+	1. Forward Proxy
+		- A Forward Proxy acts on behalf of the client.
+		- It sits between client devices and the internet.
+		- The client sends requests through the forward proxy, and the proxy communicates with external servers.
+				Client 1       Client 2       Client 3
+					|              |              |
+					|              |              |
+					+--------------+--------------+
+								|
+								v
+							Forward Proxy
+								|
+								v
+							Internet
+								|
+						+---------+---------+
+						|         |         |
+						v         v         v
+					Google    YouTube   Amazon
+
+	2. Reverse Proxy
+		- A Reverse Proxy acts on behalf of the server.
+		- It sits between clients and backend servers.
+		- Clients send requests to the reverse proxy instead of directly communicating with backend servers.
+						Client 1
+							|
+						Client 2
+							|
+						Client 3
+							|
+							v
+					Reverse Proxy
+							|
+					+-------+-------+
+					|       |       |
+					v       v       v
+				Server 1 Server 2 Server 3
+					|       |       |
+					+-------+-------+
+							|
+							v
+						Response
+							|
+							v
+						Client
+
+
+			+--------------------+--------------------------------+--------------------------------+
+			| Feature            | Forward Proxy                  | Reverse Proxy                  |
+			+--------------------+--------------------------------+--------------------------------+
+			| Works on behalf of | Client                         | Server                         |
+			| Location           | Client side                    | Server side                    |
+			| Protects           | Client identity                | Backend infrastructure         |
+			| Hides              | Client IP from destination     | Backend server details         |
+			| Main Purpose       | Controls outgoing traffic      | Controls incoming traffic      |
+			| Load Balancing     | Not its typical purpose        | Commonly supported             |
+			| Caching            | Caches external content        | Caches backend responses       |
+			| Example            | Corporate Proxy                | Nginx, HAProxy                 |
+			+--------------------+--------------------------------+--------------------------------+
+
+
+
+9. Web and Application Server 
+------------------------------
