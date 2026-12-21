@@ -1824,3 +1824,490 @@ Networking, caching, and real-time communication fundamentals.
 
 9. Web and Application Server 
 ------------------------------
+	- A Web Server and an Application Server are two important components of system architecture.
+	- Both help process client requests, but they have different responsibilities.
+	- In simple words:	
+			Web Server: Handles incoming HTTP/HTTPS requests and serves static content.
+			Application Server: Executes application logic, processes business rules, interacts with databases, and generates dynamic responses.
+
+	1. What is a Web Server?
+			- A Web Server is software that receives HTTP/HTTPS requests from clients and sends HTTP responses.
+			- Its primary responsibilities include:
+					1. Handling HTTP/HTTPS requests.
+					2. Serving static files (HTML, CSS, JavaScript, images).
+					3. Managing client connections.
+					4. Forwarding requests to application servers.
+					5. Supporting SSL/TLS termination.
+					6. Reverse proxying and load balancing (depending on the software).
+			- Examples:	Nginx, Apache HTTP Server, Microsoft IIS, Caddy
+
+			- How Web Server Works
+				- Suppose you open: https://example.com
+						User / Browser
+								|
+								| HTTP/HTTPS Request
+								v
+							Web Server
+								|
+							+-----+------+
+							|            |
+							v            v
+					Static Files   Dynamic Request
+							|            |
+							v            v
+						HTML       Application
+						CSS          Server
+						Images          |
+							|             v
+							|          Response
+							|             |
+							+------+------+
+								|
+								v
+							Web Browser
+
+	2. What is an Application Server?
+		- An Application Server executes application-specific business logic and generates dynamic responses.
+		- Its responsibilities include:
+				1. Executing business logic.
+				2. Processing API requests.
+				3. Authentication and authorization.
+				4. Communicating with databases.
+				5. Managing transactions.
+				6. Processing dynamic content.
+				7. Integrating with external services.
+		- Example:	ASP.NET Core, Apache Tomcat, JBoss / WildFly, Spring Boot, Node.js application servers
+
+		- How Application Server Works:
+				User / Browser
+						|
+						| Login Request
+						v
+					Web Server
+						|
+						v
+				Application Server
+						|
+						v
+				Authentication Logic
+						|
+						v
+					Database
+						|
+						v
+				Verify Credentials
+						|
+						v
+				Application Server
+						|
+						v
+					Web Server
+						|
+						v
+					User / Browser
+
+		
+	3. Web Server vs Application Server
+		+----------------------+----------------------------------------------+------------------------------------------------------+
+		| Feature              | Web Server                                   | Application Server                                   |
+		+----------------------+----------------------------------------------+------------------------------------------------------+
+		| Main Purpose         | Handles HTTP requests and serves web content | Executes business logic                              |
+		| Content              | Mainly serves static content                 | Generates dynamic content                            |
+		| Responsibilities     | HTTP handling, routing, static files         | Business logic, authentication, database operations  |
+		| Database Interaction | Usually does not directly interact with DB   | Commonly interacts with databases                    |
+		| Processing           | Handles HTTP communication                   | Processes application operations                    |
+		| Security             | HTTPS, request filtering, access control     | Authentication, authorization, business security     |
+		| Examples             | Nginx, Apache, IIS                           | Tomcat, JBoss, ASP.NET Core                           |
+		+----------------------+----------------------------------------------+------------------------------------------------------+
+
+	4. How Web Server and Application Server Work Together
+		- Consider an e-commerce website.
+		- A user wants to purchase a product.
+					Client
+				(Web Browser)
+						|
+						| HTTP Request
+						v
+					Web Server
+					(Nginx)
+						|
+						| Forward Request
+						v
+				Application Server
+					(Node.js)
+						|
+				+------+------+
+				|             |
+				v             v
+			Business       Database
+				Logic
+				|
+				v
+			Process Order
+				|
+				v
+			Generate Response
+				|
+				v
+			Web Server
+				|
+				v
+			Client Browser
+
+	5. Types of Web Server Content
+		- Web servers commonly handle two types of content.
+
+		A. Static Content
+			- Static content is already created and does not require application logic to generate it for each request.
+			- Examples:
+				- HTML files
+				- CSS files
+				- JavaScript files
+				- Images
+				- PDF documents
+
+						Browser
+						|
+						| GET /logo.png
+						v
+						Web Server
+						|
+						v
+						logo.png
+						|
+						v
+						Browser
+		
+		B. Dynamic Content
+			- Dynamic content is generated based on user requests, application logic, or database information.
+			- Examples:
+				- User login
+				- Product details
+				- Account balance
+				- Order history
+				- Payment processing
+
+						Browser
+						|
+						| GET /api/products
+						v
+						Web Server
+						|
+						v
+						Application Server
+						|
+						v
+						Database
+						|
+						v
+						Product Information
+						|
+						v
+						Browser
+
+	6. Popular Web Servers and Application Servers
+		+--------------------+----------------------+--------------------------------------+
+		| Category           | Technology           | Purpose                              |
+		+--------------------+----------------------+--------------------------------------+
+		| Web Server         | Nginx                | HTTP server and reverse proxy        |
+		| Web Server         | Apache HTTP Server   | Web content delivery                 |
+		| Web Server         | Microsoft IIS        | Windows web server                   |
+		| Web Server         | Caddy                | Web server with automatic HTTPS      |
+		+--------------------+----------------------+--------------------------------------+
+		| Application Server | Apache Tomcat        | Java application runtime             |
+		| Application Server | JBoss / WildFly      | Java enterprise applications         |
+		| Application Server | ASP.NET Core         | .NET web applications and APIs       |
+		| Application Server | Spring Boot          | Java application development         |
+		| Application Server | Node.js              | JavaScript server-side applications  |
+		+--------------------+----------------------+--------------------------------------+
+
+		- Official documentation:	https://nginx.org/ , https://tomcat.apache.org/ , https://learn.microsoft.com/ , https://httpd.apache.org/
+		- You can use ASP.NET Core as your backend and Next.js/React as your frontend.
+				- Frontend (Next.js): You write the UI.
+				- Backend (ASP.NET Core Web API): You write REST API endpoints and business logic.
+				- Device SDK (C++): Controls the hardware.
+				- Device HTTP Server: Receives commands from the backend and communicates with the C++ SDK.
+
+
+10. Long Polling and Short Polling
+----------------------------------- 
+		- Polling is a communication technique in which a client repeatedly sends requests to a server to check whether new data or updates are available.
+
+		1. What is Short Polling?
+			- Short Polling is a technique where the client sends requests to the server at regular time intervals to check for updates.
+			- The server immediately responds, whether new data is available or not.
+			- How Short Polling Works:	Suppose a browser wants to check whether a new notification is available every 5 seconds.
+							Client (Browser)
+									|
+									| Request 1
+									v
+									Server
+									|
+									| No new data
+									v
+							Client receives response
+									|
+								Wait 5 sec
+									|
+									| Request 2
+									v
+									Server
+									|
+									| New data available
+									v
+							Client receives response
+									|
+									v
+								Display Notification
+
+		2. What is Long Polling?
+			- Long Polling is a communication technique where the client sends a request to the server, but instead of responding immediately, the server keeps the request open until new data becomes available or a timeout occurs.
+			- How Long Polling Works:	Suppose you are using a chat application.
+						Client (Browser)
+								|
+								| Request 1
+								v
+								Server
+								|
+								| No new message
+								|
+							Wait for data
+								|
+								| New message arrives
+								v
+						Server sends response
+								|
+								v
+						Client receives message
+								|
+								| Immediately sends
+								| another request
+								v
+								Server
+
+			+-------------------+--------------------------------+------------------------------------------+
+			| Feature           | Short Polling                  | Long Polling                             |
+			+-------------------+--------------------------------+------------------------------------------+
+			| Request           | Sent at fixed intervals        | Sent and kept waiting                    |
+			| Server Response   | Responds immediately           | Responds when data arrives or timeout    |
+			| Empty Responses   | Frequent                       | Less frequent                            |
+			| Network Traffic   | Generally higher               | Generally lower                          |
+			| Server Connection | Repeated request-response      | Long-held HTTP request                   |
+			| Implementation    | Simple                         | More complex                             |
+			| Update Delivery   | Depends on polling interval    | Near real-time                           |
+			| Use Case          | Periodic dashboard updates     | Notifications and messaging              |
+			+-------------------+--------------------------------+------------------------------------------+
+
+		- Short Polling:
+				Client                  Server
+				|                        |
+				|------ Request -------->|
+				|<----- Empty Response ---|
+				|                        |
+				|       Wait 5 sec        |
+				|                        |
+				|------ Request -------->|
+				|<----- Empty Response ---|
+				|                        |
+				|       Wait 5 sec        |
+				|                        |
+				|------ Request -------->|
+				|<----- New Data ---------|
+				|                        |
+
+		- Long Polling:
+				Client                  Server
+				|                        |
+				|------ Request -------->|
+				|                        |
+				|                  Wait for data
+				|                        |
+				|                  New Data Arrives
+				|                        |
+				|<----- New Data ---------|
+				|                        |
+				|------ Request -------->|
+				|                        |
+				|                  Wait for data		
+	
+
+11. Websockets
+---------------
+	- WebSocket is a communication protocol that provides persistent, full-duplex communication between a client and a server over a single TCP connection.
+	- In simple words:	WebSocket allows the client and server to communicate with each other continuously without creating a new HTTP request for every message.
+	- For example:
+		- Chat applications
+		- Live notifications
+		- Online gaming
+		- Live stock market updates
+		- IoT device monitoring
+		- Real-time dashboards
+
+	1. Why Do We Need WebSockets?
+		- Suppose you are using a messaging application.
+		- With normal HTTP:
+				- Client sends a request.
+				- Server sends a response.
+				- Connection is generally closed or reused.
+				- To receive new messages, the client needs another request.
+		- With WebSocket:
+			- Client establishes a connection with the server.
+			- Connection remains open.
+			- Client can send messages to the server.
+			- Server can send messages to the client whenever required.
+
+		- Main advantage: Real-time, two-way communication without repeatedly creating HTTP requests.
+
+	2. How WebSocket Works?
+		- WebSocket communication starts with an HTTP handshake.
+		- After the handshake succeeds, communication switches to the WebSocket protocol.
+		- Step-by-step process:
+				1. Client sends an HTTP request to the server.
+				2. Client requests an upgrade to the WebSocket protocol.
+				3. Server accepts the upgrade.
+				4. WebSocket connection is established.
+				5. Client and server exchange messages in both directions.
+				6. Connection remains open until either side closes it.
+
+				CLIENT (Browser)                  SERVER
+						|                             |
+						|                             |
+						|------ HTTP Request -------->|
+						|                             |
+						|------ Upgrade Request ----->|
+						|     Upgrade: websocket      |
+						|                             |
+						|<----- 101 Switching --------|
+						|       Protocols             |
+						|                             |
+						|                             |
+						|================================
+						|   WebSocket Connection OPEN  |
+						|================================
+						|                             |
+						|------ Client Message ------>|
+						|                             |
+						|<----- Server Message -------|
+						|                             |
+						|------ Client Message ------>|
+						|                             |
+						|<----- Server Message -------|
+						|                             |
+						|                             |
+						|<------ Close Frame -------->|
+						|                             |
+						|================================
+						|   WebSocket Connection CLOSED|
+						|================================
+
+	3. HTTP vs WebSocket
+		+----------------+---------------------------------------------+--------------------------------------+
+		| Feature        | HTTP                                        | WebSocket                            |
+		+----------------+---------------------------------------------+--------------------------------------+
+		| Communication  | Request-response                            | Bidirectional                        |
+		| Connection     | Usually separate request-response exchanges | Persistent connection                |
+		| Direction      | Client initiates requests                   | Both sides can send messages         |
+		| Server Push    | Not natively supported                      | Supported                            |
+		| Overhead       | HTTP headers with requests                  | Small framing overhead per message   |
+		| Protocol       | HTTP                                        | WebSocket                            |
+		| Transport      | TCP (HTTP/1.1 and HTTP/2)                   | TCP                                  |
+		| Best Use       | REST APIs, websites                         | Chat, live updates, gaming           |
+		+----------------+---------------------------------------------+--------------------------------------+
+
+
+
+
+Event-Driven Architecture
+Learn how systems communicate through events and asynchronous messaging.
+===========================================================================
+
+1. Introduction
+-----------------
+	- TODO
+
+
+2. Event Sourcing Pattern
+--------------------------
+	- TODO
+
+	
+3. Event Sourcing Vs Event Streaming
+-------------------------------------
+	- TODO
+
+	
+4. Event-Driven APIs in Microservice Architectures
+---------------------------------------------------
+	- TODO
+
+	
+5. Error Handling in Event-Driven Architecture
+------------------------------------------------
+	- TODO
+
+	
+6. Restore State in an Event-Based, Message-Driven Microservice Architecture on Failure Scenario
+-------------------------------------------------------------------------------------------------
+	- TODO
+
+	
+7. Event-Driven Architecture Patterns in Cloud Native Applications
+--------------------------------------------------------------------
+	- TODO
+
+	
+8. Request-driven Vs Event-driven Microservices
+-------------------------------------------------
+	- TODO
+
+	
+9. Event-Driven Architecture Vs Microservices Architecture
+------------------------------------------------------------
+	- TODO
+
+	
+10. Message-Driven Architecture Vs Event-Driven Architecture
+-------------------------------------------------------------
+	- TODO
+
+
+
+
+
+Testing
+Testing methods and deployment pipelines to build robust systems.
+==================================================================
+1. Unit Testing
+-------------------------
+	- TODO
+ 
+
+
+2. Integration Testing
+-------------------------
+	- TODO
+ 
+
+
+3. Load Testing 
+-------------------------
+	- TODO
+ 
+
+
+4. Stress Testing
+-------------------------
+	- TODO
+ 
+
+
+5. CI/CD Pipeline
+-------------------------
+	- TODO
+ 
+
+
+
+Security Measures
+Learn common security mechanisms used to protect system resources and data.
+===============================================================================
