@@ -2311,3 +2311,527 @@ Testing methods and deployment pipelines to build robust systems.
 Security Measures
 Learn common security mechanisms used to protect system resources and data.
 ===============================================================================
+
+1. Security Measures in System Design 
+--------------------------------------
+	- Security measures in system design are techniques used to protect applications, servers, databases, APIs, and user data from unauthorized access, attacks, and data theft.
+	- When designing a production-ready system, security must be considered at every layer.
+
+Authentication and Authorization
+	1. Authentication
+		- Authentication means verifying who the user is.
+		- It checks whether someone is actually the person they claim to be.
+		- Examples:
+			- Username and password.
+			- OTP verification.
+			- Fingerprint authentication.
+			- Face recognition.
+			- Multi-factor authentication (MFA).
+			- Real-time example:	When you log in to Gmail, it verifies your email and password before allowing access.
+	
+	2. Authorization
+		-  Authorization means deciding what an authenticated user is allowed to do.
+		- Example:	
+			- Admin		:		Create, update, delete users
+			- Manager	:		View and update records
+			- Employee	:		View their own records
+			- Guest		:		Limited access
+			- Real-time example:	In a courier application:	Admin can manage all shipments., Delivery person can update delivery status., Customer can track their own shipment.
+
+	Authentication = Who are you?
+	Authorization = What can you access?
+
+
+Data Encryption:
+	3. Encryption
+		- Encryption converts readable data into an unreadable format to protect it from unauthorized access.
+		- There are two major types:
+			- Encryption at Rest	->	Protects stored data	:	Database encryption
+			- Encryption in Transit	->	Protects data during communication	:	HTTPS/TLS
+		- Real-time example:	When you access your banking application using HTTPS, TLS encrypts communication between your browser and the server.
+
+
+Secure Coding Practices
+	6. Rate Limiting
+		- Rate limiting controls how many requests a client can send within a specific time period.
+		- It helps prevent:	API abuse , Brute-force attacks, Excessive server load, Denial-of-service attempts.
+		- It helps prevent:
+			- API abuse.
+			- Brute-force attacks.
+			- Excessive server load.
+			- Denial-of-service attempts.
+
+	7. Input Validation
+		- Input validation checks user-provided data before processing it.
+		- TODO
+
+	8. SQL Injection Protection
+		- SQL injection occurs when attackers manipulate SQL queries through malicious input.
+		- If user input is directly concatenated into SQL queries, an attacker may manipulate the query.
+			SELECT * FROM users
+			WHERE username = 'admin';
+
+		- Use parameterized queries or prepared statements.
+		- This separates SQL instructions from user-provided data.
+			SELECT * FROM users
+			WHERE username = @username;
+
+	9. Password Hashing
+		- Never store plain-text passwords in a database.
+		- Instead, store password hashes using secure password-hashing algorithms.
+					Original Password:
+					MyPassword123
+
+							|
+							v
+
+					Password Hashing
+							|
+							v
+
+					Stored Hash:
+					$2b$12$xxxxxxxxxxxxxxxx
+
+		- When users log in, the server verifies their password against the stored hash.
+
+	10. API Security
+		- APIs allow communication between different applications and services.
+		- They must be protected against unauthorized access.
+
+	11. DDoS Protection
+		- TODO
+
+
+Network and Communication Security
+	4. HTTPS / TLS
+		- HTTPS provides secure communication between clients and servers using TLS.
+					Browser
+					|
+					| HTTPS / TLS
+					|
+					v
+					Web Server
+					|
+					v
+					Database
+
+	5. Firewall
+		- A firewall controls incoming and outgoing network traffic based on security rules.
+		- It blocks unauthorized network connections.
+			+------+---------+------------------------+
+			| Port | Service | Access                 |
+			+------+---------+------------------------+
+			| 22   | SSH     | Admin only             |
+			| 80   | HTTP    | Public                 |
+			| 443  | HTTPS   | Public                 |
+			| 3306 | MySQL   | Internal network only  |
+			+------+---------+------------------------+
+		- Real-time example:	Your production database should not be directly accessible from the public internet.
+
+
+Security Monitoring and Logging
+	- Logging records system activities, while monitoring helps identify suspicious behavior and system problems.
+	- Examples:
+		- Failed login attempts.
+		- Unauthorized API access.
+		- Database connection failures.
+		- Unusual traffic.
+		- Server errors.
+	
+			2026-12-22 10:00:01
+			User: admin
+			Action: Login
+			Status: SUCCESS
+
+			2026-12-22 10:01:15
+			User: unknown
+			Action: Login
+			Status: FAILED
+
+		
+Incident Response
+	- Incident response focuses on identifying, containing, and resolving security incidents to minimize their impact.
+	- TODO
+
+
+Disaster Recovery
+	- Disaster recovery restores systems, data, and services after disruptions such as hardware failures, cyberattacks, or infrastructure outages.
+	- TODO
+
+
+Physical Security
+	- Physical security protects hardware and infrastructure from unauthorized physical access, theft, and environmental damage.
+	- TODO
+
+
+Third-Party Risk Management
+	- Third-party risk management reduces security risks introduced by external vendors, APIs, and service providers.
+	- TODO
+
+
+Security Testing and Vulnerability Management:
+		- Security testing identifies weaknesses in applications and infrastructure before they can be exploited.
+			- Vulnerability scanning identifies known security weaknesses.
+			- Penetration testing simulates attacks to identify exploitable vulnerabilities.
+			- SAST analyzes source code for security issues.
+			- DAST evaluates running applications for vulnerabilities.
+			- Risk-based remediation prioritizes security fixes.
+
+
+
+2. Authentication and Authorization
+------------------------------------
+	- Both Authentication and Authorization are important security concepts in system design. They protect applications from unauthorized access.
+	- The main difference:
+		- Authentication: Verifies who you are.
+		- Authorization: Determines what you are allowed to access or do.
+
+	1. Authentication
+		- Authentication is the process of verifying the identity of a user, device, or application.
+				User
+				|
+				v
+		Enter Credentials
+				|
+				v
+		Username + Password
+				|
+				v
+		Backend Server
+				|
+				v
+		Verify Credentials
+				|
+				v
+		Database
+				|
+				v
+		Credentials Valid?
+			/ \
+			Yes  No
+			|    |
+			v    v
+		Login  Reject
+		Success
+
+
+	2. Authorization
+		- Authorization determines what resources or operations an authenticated user can access.
+				User
+				|
+				v
+		Login System
+				|
+				v
+		Authentication
+				|
+				v
+		Login Success
+				|
+				v
+		Access Dashboard
+				|
+				v
+		Request Operation
+				|
+				v
+		Authorization
+				|
+				v
+		Check Permissions
+				|
+			/   \
+			Yes    No
+			|      |
+			v      v
+		Allow  Forbidden
+		Access   (403)
+
+	3. Authentication vs Authorization
+		+----------------+--------------------------+------------------------------+
+		| Feature        | Authentication           | Authorization                |
+		+----------------+--------------------------+------------------------------+
+		| Meaning        | Verifies identity        | Checks permissions           |
+		| Main question  | Who are you?             | What can you do?             |
+		| Purpose        | Confirm identity         | Control access               |
+		| When           | Before authorization     | After authentication         |
+		| Input          | Password, OTP, biometric | Roles, permissions, policies |
+		| Example        | Login                    | Delete user                  |
+		| Failure        | 401 Unauthorized         | 403 Forbidden                |
+		| Responsibility | Identity verification    | Access control               |
+		+----------------+--------------------------+------------------------------+
+
+	4. How Both Work Together in System Design
+					CLIENT
+						|
+						v
+					LOGIN REQUEST
+						|
+						v
+				AUTHENTICATION
+						|
+				Verify Identity
+						|
+					Success
+						|
+						v
+					ACCESS TOKEN
+						|
+						v
+				API REQUEST
+						|
+						v
+				TOKEN VALIDATION
+						|
+						v
+				AUTHORIZATION
+						|
+				Check Permissions
+						|
+					/     \
+				Allowed  Denied
+					|       |
+					v       v
+				API Logic  403
+					|
+					v
+				RESPONSE
+
+
+
+3. Secure Socket Layer (SSL) and Transport Layer Security (TLS) 
+----------------------------------------------------------------
+	- SSL and TLS are cryptographic protocols used to secure communication between two systems over a network.
+	- Their main purpose is to protect data from:
+			- Unauthorized access.
+			- Data interception.
+			- Data modification.
+			- Man-in-the-Middle (MITM) attacks.
+	- Important: SSL is an older protocol. TLS is its modern, more secure successor. SSL is deprecated and should not be used in production.
+
+	1. What is SSL?
+		- SSL stands for Secure Sockets Layer.
+		- It was developed by Netscape to provide secure communication between web browsers and web servers.
+		- SSL provides three important security features:
+			1. Encryption – Protects data from being read by unauthorized people.
+			2. Authentication – Helps verify the server's identity using digital certificates.
+			3. Integrity – Helps detect whether data has been modified during transmission.
+		- Example:	When a user visits a website
+					Browser
+						|
+						|
+					SSL Encryption
+						|
+						v
+					Web Server
+						|
+						v
+					Database
+		- SSL protects communication between the browser and the web server.
+		- However, SSL 2.0 and SSL 3.0 are obsolete and insecure.
+
+
+	2. What is TLS?
+		- TLS stands for Transport Layer Security.
+		- It is the successor to SSL and provides secure communication between clients and servers.
+		- TLS provides:
+			- Data encryption.
+			- Server authentication.
+			- Data integrity.
+			- Protection against network eavesdropping.
+			- Protection against tampering.
+		- Example:	When you open an online banking website:
+						Browser
+							|
+							|
+						HTTPS
+							|
+							v
+						TLS Handshake
+							|
+							v
+						Secure Connection
+							|
+							v
+						Web Server
+							|
+							v
+						Database
+		- TLS establishes a secure connection before application data is exchanged.
+
+
+	3. SSL vs TLS
+		+-----------------------------+--------------------------------+---------------------------------+
+		| Feature                     | SSL                            | TLS                             |
+		+-----------------------------+--------------------------------+---------------------------------+
+		| Full Form                   | Secure Sockets Layer           | Transport Layer Security        |
+		| Developed By                | Netscape                       | IETF                            |
+		| First Version               | SSL 2.0 (1995)                 | TLS 1.0 (1999)                  |
+		| Security                    | Deprecated and insecure        | Modern and secure               |
+		| Encryption                  | Older cryptographic algorithms| Modern cryptographic algorithms |
+		| Handshake                   | Older handshake mechanism     | Improved handshake mechanism    |
+		| Authentication              | Digital certificates           | Digital certificates            |
+		| Performance                 | Older protocol                 | Improved performance            |
+		| Current Usage               | Should not be used             | Used in production               |
+		| Latest Standardized Version | None                           | TLS 1.3                         |
+		+-----------------------------+--------------------------------+---------------------------------+
+
+
+
+4. Secure Software Development Life Cycle (SSDLC)
+--------------------------------------------------
+	- TODO
+
+
+
+5. Data Backup and Disaster Recovery
+-------------------------------------
+	- TODO
+
+
+
+
+
+
+Distributed System Design
+Explains consensus algorithms, tracing, and security considerations in distributed system design.
+==================================================================================================
+
+1. Introduction
+------------------
+	- TODO
+
+
+
+2. Consensus Algorithms in Distributed System
+----------------------------------------------
+	- TODO
+
+
+	
+3. Distributed Tracing
+--------------------
+	- TODO
+
+
+	
+4. Secure Communication in Distributed System
+-------------------------------------------
+	- TODO
+
+
+	
+5. Design Issues of Distributed System
+-------------------------------------
+	- TODO
+
+
+	
+
+
+
+
+Cost & Performance Optimizations
+Explains how to optimize system performance and estimate software costs effectively.
+======================================================================================
+
+1. Software Cost Estimation
+----------------------------
+	- TODO
+
+
+
+2. Performance Optimization Techniques
+---------------------------------------
+	- TODO
+
+
+
+3. Cost Vs Performance
+-----------------------
+	- TODO
+
+
+
+
+Low Level Design(LLD)
+Low Level Design (LLD) focuses on the internal structure of a system, including classes, objects, interfaces, and their interactions.
+=====================================================================================================================================
+
+Core Concepts
+=========================================================
+
+1. Object-Oriented Programming(OOP) Concepts
+---------------------------------------------
+	- TODO
+
+
+
+2. Modularity and Interfaces
+---------------------------------------------
+	- TODO
+
+
+
+3. Low Level Design or LLD
+---------------------------------------------
+	- TODO
+
+
+
+4. Difference between High Level Design(HLD) and Low Level Design(LLD)
+-----------------------------------------------------------------------
+	- TODO
+
+
+
+
+Design Principles
+=========================================================
+
+1. SOLID Principles
+--------------------
+	- TODO
+
+
+
+2. DRY Principle
+--------------------
+	- TODO
+
+
+
+3. KISS Principle
+--------------------
+	- TODO
+
+
+
+4. YAGNI Principle
+--------------------
+	- TODO
+
+
+
+
+UML
+UML diagrams are used to visualize the structure and behavior of a system.
+===========================================================================
+	- TODO
+
+Tools for creating UML Diagrams
+-----------------------------------
+	- Several tools are available for creating UML diagrams to visually represent software systems.
+    		Lucidchart: A web-based tool for creating and collaboratively editing UML diagrams.
+    		Draw.io: A free diagramming tool that supports UML and integrates with cloud storage services.
+    		Visual Paradigm: A comprehensive software development tool that supports various UML diagrams.
+    		StarUML: An open-source UML modeling tool that supports UML 2.x diagrams and extensions through plugins.
+
+
+
+
+
+Design Patterns
+Design patterns provide reusable solutions to common software design problems.
+================================================================================
+
